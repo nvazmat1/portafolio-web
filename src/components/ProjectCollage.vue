@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { PortfolioProject } from '@/data/portfolio'
+import type { PortfolioProject } from '@/data/Portfolio'
 
 const props = defineProps<{
   project: PortfolioProject

@@ -2,7 +2,7 @@
 import { ArrowUpRight } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 
-import { projects } from '@/data/portfolio'
+import { projects } from '@/data/Portfolio'
 import ProjectCard from '@/components/ProjectCard.vue'
 
 import { computed, ref } from 'vue'

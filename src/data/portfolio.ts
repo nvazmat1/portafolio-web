@@ -40,7 +40,7 @@ export const projects: PortfolioProject[] = [
     category: 'Fotografía',
     summary: 'Una exploración visual de la inseguridad y el caos mental.',
     description:
-      'Serie fotográfica vinculada a un trabajo transversal que también incluía piezas escultóricas. Explora las inseguridades, el caos mental y la relación entre cuerpo, imagen y materia.',
+      'Serie fotográfica vinculada a un trabajo transversal que también incluía piezas escultóricas. Explora las inseguridades, el caos mental y la relación entre cuerpo, imagen y materia. Tanto las fotografías como las esculturas fueron expuestas en la Facultat de Belles Arts de la Universitat Politécnica de València en 2024.',
     media: [
       {
         type: 'image',
@@ -69,7 +69,7 @@ export const projects: PortfolioProject[] = [
     category: 'Pintura',
     summary: 'Una selección de obras pictóricas del archivo personal.',
     description:
-      'Selección de pinturas. Los títulos se pueden revisar y cambiar cuando se organice el archivo definitivo.',
+      'Selección de pinturas de archivo personal que exploran temas como el duelo, el cuerpo fragmentado y la identidad.',
     media: [
       {
         type: 'image',
