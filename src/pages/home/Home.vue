@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
+
+import { projects } from '@/data/portfolio'
+import ProjectCard from '@/components/ProjectCard.vue'
 </script>
 
 <template>
@@ -61,8 +64,25 @@ import { Button } from '@/components/ui/button'
       </div>
     </section>
 
+
+    <!--Tarjetas proyectos-->
     <section id="proyectos" class="sr-only">
       <h2>Proyectos</h2>
     </section>
+
+    <section id="proyectos" class="mx-auto max-w-7xl px-6 pb-24">
+  <p class="text-xs uppercase tracking-[0.25em] text-sky-200">Selección</p>
+  <h2 class="mt-3 text-4xl font-medium tracking-tight md:text-6xl">
+    Proyectos visuales
+  </h2>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    <ProjectCard
+      v-for="project in projects"
+      :key="project.slug"
+      :project="project"
+    />
+  </div>
+</section>
   </main>
 </template>
