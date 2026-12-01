@@ -4,6 +4,21 @@ import { Button } from '@/components/ui/button'
 
 import { projects } from '@/data/portfolio'
 import ProjectCard from '@/components/ProjectCard.vue'
+
+import { computed, ref } from 'vue'
+
+const activeCategory = ref('Todos')
+
+const categories = computed(() => [
+  'Todos',
+  ...new Set(projects.map((project) => project.category)),
+])
+
+const filteredProjects = computed(() =>
+  activeCategory.value === 'Todos'
+    ? projects
+    : projects.filter((project) => project.category === activeCategory.value),
+)
 </script>
 
 <template>
@@ -22,7 +37,7 @@ import ProjectCard from '@/components/ProjectCard.vue'
         </h1>
 
         <p class="mt-7 max-w-lg text-base leading-7 text-slate-300 sm:text-lg">
-          Exploro cómo se encuentran la curiosidad científica y la sensibilidad
+          Exploro cómo se encuentran la curiosidad tecnológica, la Inteligencia artificial y la sensibilidad
           artística a través de imágenes y experiencias digitales.
         </p>
 
@@ -71,18 +86,35 @@ import ProjectCard from '@/components/ProjectCard.vue'
     </section>
 
     <section id="proyectos" class="mx-auto max-w-7xl px-6 pb-24">
-  <p class="text-xs uppercase tracking-[0.25em] text-sky-200">Selección</p>
-  <h2 class="mt-3 text-4xl font-medium tracking-tight md:text-6xl">
-    Proyectos visuales
-  </h2>
+      <p class="text-xs uppercase tracking-[0.25em] text-sky-200">Selección</p>
+      <h2 class="mt-3 text-4xl font-medium tracking-tight md:text-6xl">
+        Proyectos visuales
+      </h2>
 
-  <div class="mt-10 grid gap-6 lg:grid-cols-2">
-    <ProjectCard
-      v-for="project in projects"
-      :key="project.slug"
-      :project="project"
-    />
-  </div>
-</section>
+      <div class="my-7 flex flex-wrap gap-2" aria-label="Filtrar proyectos">
+        <button
+          v-for="category in categories"
+          :key="category"
+          type="button"
+          class="rounded-full border px-4 py-2 text-sm"
+          :class="activeCategory === category
+            ? 'border-sky-200 bg-sky-200 text-slate-950'
+            : 'border-white/20 text-white/75'"
+          :aria-pressed="activeCategory === category"
+          @click="activeCategory = category"
+        >
+          {{ category }}
+        </button>
+      
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <ProjectCard
+          v-for="project in filteredProjects"
+          :key="project.slug"
+          :project="project"
+        />
+      </div>
+    </section>
   </main>
 </template>
