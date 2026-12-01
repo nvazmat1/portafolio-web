@@ -6,6 +6,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
+
+
+/*REVISAR TIPOGRAFíA, SI SE PUEDE CAMBIAR A OTRA FUENTE, COMO MONTSERRAT, O SI SE DEBE MANTENER INTER.*/
+
+
 @theme inline {
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

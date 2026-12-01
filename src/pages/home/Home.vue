@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button'
         </p>
 
         <h1 class="mt-8 max-w-3xl text-6xl font-medium leading-[0.95] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
-          Arte, ciencia
+          Arte, tecnología
           <span class="block text-blue-200">e imagen.</span>
         </h1>
 
