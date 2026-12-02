@@ -47,12 +47,12 @@ function handleKeydown(event: KeyboardEvent) {
     class="grid gap-4 focus-visible:outline-2 focus-visible:outline-sky-200 md:grid-cols-[1fr_150px]"
     @keydown="handleKeydown"
   >
-    <figure class="overflow-hidden rounded-3xl border border-white/15 bg-slate-950">
+    <figure class="mx-auto w-fit max-w-full overflow-hidden rounded-3xl border border-white/15 bg-slate-950">
       <img
         v-if="selectedMedia.type === 'image'"
         :src="selectedMedia.src"
         :alt="selectedMedia.alt"
-        class="h-[420px] w-full object-cover"
+        class="block h-auto max-h-[75vh] max-w-full object-contain"
       />
 
       <video
@@ -62,7 +62,7 @@ function handleKeydown(event: KeyboardEvent) {
         :aria-label="selectedMedia.alt"
         controls
         playsinline
-        class="h-[420px] w-full object-cover"
+        class="block h-auto max-h-[75vh] max-w-full object-contain"
       />
 
       <figcaption class="p-4 text-sm text-white/65">
@@ -85,14 +85,14 @@ function handleKeydown(event: KeyboardEvent) {
           v-if="media.type === 'image'"
           :src="media.src"
           :alt="media.alt"
-          class="h-24 w-full object-cover"
+          class="block h-auto w-full object-contain"
         />
 
         <img
           v-else
           :src="media.poster || ''"
           :alt="media.alt"
-          class="h-24 w-full object-cover"
+          class="block h-auto w-full object-contain"
         />
       </button>
     </div>

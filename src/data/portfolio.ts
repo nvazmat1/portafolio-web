@@ -103,5 +103,21 @@ export const projects: PortfolioProject[] = [
       },
     ],
   },
+        {
+        slug: 'proyecto-frontend',
+        number: '03',
+        title: 'Mycrospace',
+        category: 'Diseño y Desarrollo Frontend',
+        summary: 'Aplicación web para gestionar y analizar datos de laboratorios de análisis de calidad y seguridad alimentaria en el sector cárnico.',
+        description:'Proyecto en desarrollo. Mycrospace permite a los técnicos de laboratorio visualizar datos de placas Petri, resultados de recuentos bacterianos, imágenes de muestras y análisis estadísticos.',
+        media: [
+            {
+            type: 'image',
+            src: '/images/proyectos/mycro.jpeg',
+            alt: 'Captura de pantalla del proyecto frontend',
+            caption: 'Vista principal',
+            },
+  ],
+},
 ]
 
