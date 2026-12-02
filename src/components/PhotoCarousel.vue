@@ -4,13 +4,16 @@ import { ArrowLeft, ArrowRight, Pause, Play } from '@lucide/vue'
 import { projects } from '@/data/Portfolio'
 import type { ImageMedia } from '@/data/Portfolio'
 
-const photoProject = projects.find(
-  (project) => project.slug === 'entre-el-ruido-y-la-forma',
+const slides = projects.flatMap((project) =>
+  project.media
+    .filter((media): media is ImageMedia => media.type === 'image')
+    .map((media) => ({
+      key: `${project.slug}-${media.src}`,
+      projectTitle: project.title,
+      projectCategory: project.category,
+      media,
+    })),
 )
-
-const photographs = photoProject?.media.filter(
-  (media): media is ImageMedia => media.type === 'image',
-) ?? []
 
 const carousel = ref<HTMLElement | null>(null)
 const activeIndex = ref(0)
@@ -19,7 +22,7 @@ const pointerPaused = ref(false)
 const focusPaused = ref(false)
 const manuallyPaused = ref(false)
 
-const activePhoto = computed(() => photographs[activeIndex.value])
+const activeSlide = computed(() => slides[activeIndex.value])
 const autoplayPaused = computed(() =>
   reduceMotion.value
   || pointerPaused.value
@@ -31,7 +34,7 @@ let intervalId: number | undefined
 let motionPreference: MediaQueryList | undefined
 
 function selectPhoto(index: number) {
-  const count = photographs.length
+  const count = slides.length
   if (count === 0) return
   activeIndex.value = (index + count) % count
 }
@@ -52,7 +55,7 @@ function stopAutoplay() {
 
 function refreshAutoplay() {
   stopAutoplay()
-  if (autoplayPaused.value || photographs.length < 2) return
+  if (autoplayPaused.value || slides.length < 2) return
   intervalId = window.setInterval(nextPhoto, 5000)
 }
 
@@ -88,10 +91,10 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    v-if="activePhoto"
+    v-if="activeSlide"
     ref="carousel"
     role="region"
-    aria-label="Carrusel de fotografías de la serie"
+    aria-label="Carrusel de proyectos visuales"
     aria-roledescription="carrusel"
     aria-live="off"
     class="relative mx-auto aspect-[4/5] w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/15 bg-slate-900"
@@ -102,24 +105,25 @@ onBeforeUnmount(() => {
   >
     <Transition name="photo-fade" mode="out-in">
       <figure
-        :key="activePhoto.src"
+        :key="activeSlide.key"
         role="group"
-        :aria-label="`Fotografía ${activeIndex + 1} de ${photographs.length}`"
+        :aria-label="`Imagen ${activeIndex + 1} de ${slides.length}: ${activeSlide.projectTitle}, ${activeSlide.media.caption}`"
         aria-roledescription="diapositiva"
         class="absolute inset-0"
       >
         <img
-          :src="activePhoto.src"
-          :alt="activePhoto.alt"
+          :src="activeSlide.media.src"
+          :alt="activeSlide.media.alt"
           fetchpriority="high"
           class="h-full w-full object-cover opacity-90"
         />
 
         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent px-6 pb-24 pt-28">
           <p class="text-xs uppercase tracking-[0.2em] text-sky-200">
-            Serie fotográfica · {{ String(activeIndex + 1).padStart(2, '0') }}
+            {{ activeSlide.projectCategory }} · {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(slides.length).padStart(2, '0') }}
           </p>
-          <p class="mt-2 text-2xl font-medium">{{ activePhoto.caption }}</p>
+          <p class="mt-2 text-2xl font-medium">{{ activeSlide.projectTitle }}</p>
+          <p class="mt-1 text-sm text-white/75">{{ activeSlide.media.caption }}</p>
         </figcaption>
       </figure>
     </Transition>
@@ -128,7 +132,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="rounded-full border border-white/25 bg-slate-950/65 p-3 text-white backdrop-blur"
-        aria-label="Fotografía anterior"
+        aria-label="Imagen anterior"
         @click="previousPhoto"
       >
         <ArrowLeft :size="18" />
@@ -136,12 +140,12 @@ onBeforeUnmount(() => {
 
       <div class="flex items-center gap-2 rounded-full bg-slate-950/65 px-3 py-2 backdrop-blur">
         <button
-          v-for="(photo, index) in photographs"
-          :key="photo.src"
+          v-for="(slide, index) in slides"
+          :key="slide.key"
           type="button"
           class="h-2.5 w-2.5 rounded-full transition-colors"
           :class="activeIndex === index ? 'bg-sky-200' : 'bg-white/45'"
-          :aria-label="`Mostrar fotografía ${index + 1}: ${photo.caption}`"
+          :aria-label="`Mostrar ${slide.projectTitle}: ${slide.media.caption}`"
           :aria-current="activeIndex === index ? 'true' : undefined"
           @click="selectPhoto(index)"
         />
@@ -160,7 +164,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="rounded-full border border-white/25 bg-slate-950/65 p-3 text-white backdrop-blur"
-        aria-label="Fotografía siguiente"
+        aria-label="Imagen siguiente"
         @click="nextPhoto"
       >
         <ArrowRight :size="18" />
