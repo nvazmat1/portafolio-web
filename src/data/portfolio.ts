@@ -3,6 +3,10 @@ export interface ImageMedia {
   src: string
   alt: string
   caption: string
+  year?: string
+  technique?: string
+  dimensions?: string
+  description?: string
 }
 
 export interface VideoMedia {

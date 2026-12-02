@@ -65,9 +65,35 @@ function handleKeydown(event: KeyboardEvent) {
         class="block h-auto max-h-[75vh] max-w-full object-contain"
       />
 
-      <figcaption class="p-4 text-sm text-white/65">
-        {{ selectedMedia.caption }}
-      </figcaption>
+      <figcaption class="space-y-3 p-4 text-sm text-white/65">
+        <p class="font-medium text-white">{{ selectedMedia.caption }}</p>
+
+        <template v-if="selectedMedia.type === 'image'">
+            <dl
+            v-if="selectedMedia.year || selectedMedia.technique || selectedMedia.dimensions"
+            class="grid gap-2 sm:grid-cols-2"
+            >
+            <div v-if="selectedMedia.year">
+                <dt class="text-xs uppercase tracking-wider text-white/40">Año</dt>
+                <dd>{{ selectedMedia.year }}</dd>
+            </div>
+
+            <div v-if="selectedMedia.technique">
+                <dt class="text-xs uppercase tracking-wider text-white/40">Técnica</dt>
+                <dd>{{ selectedMedia.technique }}</dd>
+            </div>
+
+            <div v-if="selectedMedia.dimensions">
+                <dt class="text-xs uppercase tracking-wider text-white/40">Dimensiones</dt>
+                <dd>{{ selectedMedia.dimensions }}</dd>
+            </div>
+            </dl>
+
+            <p v-if="selectedMedia.description" class="max-w-2xl leading-relaxed">
+            {{ selectedMedia.description }}
+            </p>
+        </template>
+        </figcaption>
     </figure>
 
     <div class="grid grid-cols-3 gap-3 md:grid-cols-1">
