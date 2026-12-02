@@ -69,31 +69,36 @@ function handleKeydown(event: KeyboardEvent) {
         <p class="font-medium text-white">{{ selectedMedia.caption }}</p>
 
         <template v-if="selectedMedia.type === 'image'">
-            <dl
-            v-if="selectedMedia.year || selectedMedia.technique || selectedMedia.dimensions"
-            class="grid gap-2 sm:grid-cols-2"
-            >
+          <dl
+            v-if="selectedMedia.year || selectedMedia.technique || selectedMedia.dimensions || selectedMedia.format"
+            class="grid gap-2"
+          >
             <div v-if="selectedMedia.year">
-                <dt class="text-xs uppercase tracking-wider text-white/40">Año</dt>
-                <dd>{{ selectedMedia.year }}</dd>
+              <dt class="text-xs uppercase tracking-wider text-white/40">Año</dt>
+              <dd>{{ selectedMedia.year }}</dd>
             </div>
 
             <div v-if="selectedMedia.technique">
-                <dt class="text-xs uppercase tracking-wider text-white/40">Técnica</dt>
-                <dd>{{ selectedMedia.technique }}</dd>
+              <dt class="text-xs uppercase tracking-wider text-white/40">Técnica</dt>
+              <dd>{{ selectedMedia.technique }}</dd>
             </div>
 
             <div v-if="selectedMedia.dimensions">
-                <dt class="text-xs uppercase tracking-wider text-white/40">Dimensiones</dt>
-                <dd>{{ selectedMedia.dimensions }}</dd>
+              <dt class="text-xs uppercase tracking-wider text-white/40">Dimensiones de la obra</dt>
+              <dd>{{ selectedMedia.dimensions }}</dd>
             </div>
-            </dl>
 
-            <p v-if="selectedMedia.description" class="max-w-2xl leading-relaxed">
+            <div v-if="selectedMedia.format">
+              <dt class="text-xs uppercase tracking-wider text-white/40">Formato digital</dt>
+              <dd>{{ selectedMedia.format }}</dd>
+            </div>
+          </dl>
+
+          <p v-if="selectedMedia.description" class="max-w-2xl leading-relaxed">
             {{ selectedMedia.description }}
-            </p>
+          </p>
         </template>
-        </figcaption>
+      </figcaption>
     </figure>
 
     <div class="grid grid-cols-3 gap-3 md:grid-cols-1">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { projects } from '@/data/portfolio'
+import { projects } from '@/data/Portfolio'
 import ProjectCollage from '@/components/ProjectCollage.vue'
 
 const route = useRoute()
