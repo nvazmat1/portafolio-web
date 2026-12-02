@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
-import { Button } from '@/components/ui/button'
 
 import { projects } from '@/data/Portfolio'
 import ProjectCard from '@/components/ProjectCard.vue'
-
+import PhotoCarousel from '@/components/PhotoCarousel.vue'
 import { computed, ref } from 'vue'
 
 const activeCategory = ref('Todos')
@@ -19,6 +18,14 @@ const filteredProjects = computed(() =>
     ? projects
     : projects.filter((project) => project.category === activeCategory.value),
 )
+
+function scrollToProjects() {
+  const projectsSection = document.getElementById('proyectos')
+  if (!projectsSection) return
+
+  const top = projectsSection.getBoundingClientRect().top + window.scrollY
+  window.scrollTo({ top, behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -41,15 +48,14 @@ const filteredProjects = computed(() =>
           artística a través de imágenes y experiencias digitales.
         </p>
 
-        <Button
-          as-child
-          class="mt-9 rounded-full border border-sky-100/30 bg-sky-200 px-6 text-slate-950 hover:bg-sky-100"
+        <button
+          type="button"
+          class="mt-9 inline-flex items-center gap-2 rounded-full border border-sky-100/30 bg-sky-200 px-6 py-2 text-slate-950 hover:bg-sky-100"
+          @click="scrollToProjects"
         >
-          <a href="#proyectos">
-            Explorar proyectos
-            <ArrowUpRight />
-          </a>
-        </Button>
+          Explorar todos los proyectos
+          <ArrowUpRight />
+        </button>
       </div>
 
       <div class="relative mx-auto w-full max-w-xl">
@@ -58,34 +64,12 @@ const filteredProjects = computed(() =>
           aria-hidden="true"
         ></div>
 
-        <figure class="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/15 bg-slate-900">
-          <img
-            src="/images/fotos/Velo.JPG"
-            alt="Figura con el rostro cubierto por una tela, fotografía en blanco y negro"
-            class="h-full w-full object-cover opacity-85"
-          />
-
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-6 pt-24">
-            <p class="text-xs uppercase tracking-[0.2em] text-sky-200">
-              Archivo visual · 01
-            </p>
-            <p class="mt-2 text-lg">Entre el ruido y la forma</p>
-          </figcaption>
-        </figure>
-
-        <p class="absolute -bottom-8 right-2 text-xs tracking-widest text-slate-400">
-          FOTOGRAFÍA · CUERPO · MEMORIA
-        </p>
+        <PhotoCarousel />
       </div>
     </section>
 
-
-    <!--Tarjetas proyectos-->
-    <section id="proyectos" class="sr-only">
-      <h2>Proyectos</h2>
-    </section>
-
-    <section id="proyectos" class="mx-auto max-w-7xl px-6 pb-24">
+    <!--Tarjetas proyectos--> 
+    <section id="proyectos" class="mx-auto max-w-7xl scroll-mt-8 px-6 pb-24">
       <p class="text-xs uppercase tracking-[0.25em] text-sky-200">Selección</p>
       <h2 class="mt-3 text-4xl font-medium tracking-tight md:text-6xl">
         Proyectos visuales

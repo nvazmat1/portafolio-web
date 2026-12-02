@@ -31,7 +31,6 @@ function closeMenu() {
         :class="menuOpen ? 'grid' : 'hidden md:flex'"
         aria-label="Navegación principal"
       >
-        <RouterLink to="/#proyectos" @click="closeMenu">Proyectos</RouterLink>
         <RouterLink to="/sobre-mi" @click="closeMenu">Sobre mí</RouterLink>
         <RouterLink to="/contacto" @click="closeMenu">Contacto</RouterLink>
       </nav>

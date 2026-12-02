@@ -36,7 +36,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: 'entre-el-ruido-y-la-forma',
     number: '01',
-    title: 'Entre el ruido y la forma',
+    title: 'Nayra Vázquez Mateo',
     category: 'Fotografía',
     summary: 'Una exploración visual de la inseguridad y el caos mental.',
     description:
