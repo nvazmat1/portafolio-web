@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const menuOpen = ref(false)
+const currentYear = new Date().getFullYear()
 
 function closeMenu() {
   menuOpen.value = false
@@ -9,7 +10,7 @@ function closeMenu() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-950 text-white">
+  <div id="top" class="min-h-screen bg-slate-950 text-white">
     <header class="relative mx-auto flex max-w-7xl items-center justify-between border-b border-white/10 px-6 py-6">
       <RouterLink to="/" class="font-medium" @click="closeMenu">
         Nayra Vázquez
@@ -37,5 +38,35 @@ function closeMenu() {
     </header>
 
     <RouterView />
+
+    <footer class="border-t border-white/10">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:grid-cols-2 sm:items-end">
+        <div>
+          <RouterLink to="/" class="font-medium tracking-wide">
+            Nayra Vázquez Mateo
+          </RouterLink>
+          <p class="mt-2 text-sm text-white/55">
+            Artista visual · Diseño · Desarrollo frontend
+          </p>
+        </div>
+
+        <nav
+          class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70 sm:justify-end"
+          aria-label="Enlaces del pie de página"
+        >
+          <RouterLink to="/sobre-mi" class="hover:text-sky-200">
+            Sobre mí
+          </RouterLink>
+          <RouterLink to="/contacto" class="hover:text-sky-200">
+            Contacto
+          </RouterLink>
+          <a href="#top" class="hover:text-sky-200">Volver arriba ↑</a>
+        </nav>
+
+        <p class="text-xs text-white/40 sm:col-span-2">
+          © {{ currentYear }} Nayra Vázquez Mateo
+        </p>
+      </div>
+    </footer>
   </div>
 </template>
