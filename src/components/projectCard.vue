@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
 import type { PortfolioProject } from '@/data/Portfolio'
+import { RouterLink } from 'vue-router'
 
 const props = defineProps<{
   project: PortfolioProject
@@ -36,15 +37,13 @@ const cover = computed(() => props.project.media[0])
     <h2 class="mt-3 text-2xl font-medium">{{ project.title }}</h2>
     <p class="mt-3 leading-relaxed text-white/65">{{ project.summary }}</p>
 
-    <button
-      type="button"
-      class="mt-5 inline-flex items-center gap-2 text-sm text-sky-100"
-      :aria-expanded="detailsOpen"
-      @click="detailsOpen = !detailsOpen"
-    >
-      {{ detailsOpen ? 'Ocultar detalles' : 'Leer detalles' }}
-      <ArrowUpRight :size="16" />
-    </button>
+        <RouterLink
+        :to="`/proyectos/${project.slug}`"
+        class="mt-5 inline-flex items-center gap-2 text-sm text-sky-100"
+        >
+        Ver proyecto completo
+        <ArrowUpRight :size="16" />
+        </RouterLink>
 
     <p v-if="detailsOpen" class="mt-4 leading-relaxed text-white/70">
       {{ project.description }}

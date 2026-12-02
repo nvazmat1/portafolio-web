@@ -82,7 +82,7 @@ export const projects: PortfolioProject[] = [
         src: '/images/cuadros/imitacion_de_sargent.jpeg',
         alt: 'Cuadro titulado Imitación de Sargent',
         caption: 'Imitación de Sargent',
-      },
+      },    
       {
         type: 'image',
         src: '/images/cuadros/piti_pausa.jpeg',
@@ -105,5 +105,3 @@ export const projects: PortfolioProject[] = [
   },
 ]
 
-/* Añade aquí tus videos cuando estén en public/videos. */
-export const videoArchive: PortfolioVideo[] = []
